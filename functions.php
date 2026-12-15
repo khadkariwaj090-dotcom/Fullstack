@@ -1,11 +1,9 @@
 <?php
 
-// Turns a number into text: 6 -> "6 weeks", 1 -> "1 week"
 function formatDuration($weeks) {
   return $weeks === 1 ? "1 week" : $weeks . " weeks";
 }
 
-// Keeps only the courses at one level (e.g. "Beginner")
 function getCoursesByLevel($courses, $level) {
   return array_filter(
     $courses,
@@ -13,7 +11,6 @@ function getCoursesByLevel($courses, $level) {
   );
 }
 
-// Builds a list of "Title (Length)" lines
 function getCourseSummaries($courses) {
   return array_map(
     fn($course) => $course["title"] . " (" . $course["category"]["Length"] . ")",
@@ -21,7 +18,6 @@ function getCourseSummaries($courses) {
   );
 }
 
-// Adds up all the course lengths and returns a number
 function getTotalWeeks($courses) {
   return array_reduce(
     $courses,
